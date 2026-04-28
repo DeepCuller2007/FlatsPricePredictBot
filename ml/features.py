@@ -78,7 +78,7 @@ def _fill_missing_feature_columns(features: dict[str, Any], artifacts: dict[str,
         if column in result:
             continue
         if column in artifacts.get("cat_features", []):
-            result[column] = ""
+            result[column] = "missing"
         else:
             result[column] = np.nan
     return result

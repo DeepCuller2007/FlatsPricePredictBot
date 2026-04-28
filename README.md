@@ -20,6 +20,10 @@ The bot asks the user for apartment details step by step, geocodes the apartment
   - `area_per_room`;
   - `building_age`;
   - text length features.
+- PCA features from bundled embedding artifacts:
+  - source embedding columns are combined;
+  - `final_pca` from artifacts is applied;
+  - raw embedding columns are not sent to CatBoost.
 - Target encoding from the bundled artifacts file.
 - CatBoost model inference for `log1p(price_rub)`.
 
@@ -27,21 +31,21 @@ The bot asks the user for apartment details step by step, geocodes the apartment
 
 ```text
 .
-├── bot.py
-├── config.py
-├── requirements.txt
-├── .env.example
-├── handlers/
-│   ├── start.py
-│   └── estimate.py
-├── ml/
-│   ├── features.py
-│   ├── geocoding.py
-│   ├── geo_features.py
-│   └── predict.py
-└── model/
-    ├── second_test_catboost.cbm
-    └── second_test_artifacts.pkl
+|-- bot.py
+|-- config.py
+|-- requirements.txt
+|-- .env.example
+|-- handlers/
+|   |-- start.py
+|   `-- estimate.py
+|-- ml/
+|   |-- features.py
+|   |-- geocoding.py
+|   |-- geo_features.py
+|   `-- predict.py
+`-- model/
+    |-- final_model.cbm
+    `-- final_artifacts.pkl
 ```
 
 ## Requirements
@@ -103,8 +107,8 @@ Fill in `.env`:
 ```env
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
 YANDEX_GEOCODER_API_KEY=your_yandex_geocoder_api_key
-MODEL_PATH=model/second_test_catboost.cbm
-ARTIFACTS_PATH=model/second_test_artifacts.pkl
+MODEL_PATH=model/final_model.cbm
+ARTIFACTS_PATH=model/final_artifacts.pkl
 ```
 
 Do not commit `.env`. It contains secrets and is ignored by git.
@@ -154,8 +158,8 @@ import os
 
 os.environ["TELEGRAM_BOT_TOKEN"] = "your_telegram_bot_token"
 os.environ["YANDEX_GEOCODER_API_KEY"] = "your_yandex_geocoder_api_key"
-os.environ["MODEL_PATH"] = "model/second_test_catboost.cbm"
-os.environ["ARTIFACTS_PATH"] = "model/second_test_artifacts.pkl"
+os.environ["MODEL_PATH"] = "model/final_model.cbm"
+os.environ["ARTIFACTS_PATH"] = "model/final_artifacts.pkl"
 ```
 
 Run the bot:

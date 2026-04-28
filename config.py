@@ -42,8 +42,8 @@ def load_settings() -> Settings:
 
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     yandex_key = os.getenv("YANDEX_GEOCODER_API_KEY", "").strip()
-    model_path = _resolve_path(os.getenv("MODEL_PATH", ""), "model/second_test_catboost.cbm")
-    artifacts_path = _resolve_path(os.getenv("ARTIFACTS_PATH", ""), "model/second_test_artifacts.pkl")
+    model_path = _resolve_path(os.getenv("MODEL_PATH", ""), "model/final_model.cbm")
+    artifacts_path = _resolve_path(os.getenv("ARTIFACTS_PATH", ""), "model/final_artifacts.pkl")
 
     missing = []
     if not token:
